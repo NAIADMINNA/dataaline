@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบตรวจสอบรหัสอ้างอิงคนต่างด้าว</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(145deg, #f3f6fb 0%, #e9f0f9 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+    .clay-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 20px 40px -15px rgba(15, 23, 42, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.04),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+    .clay-input {
+      background: #f8fafc;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+    .clay-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+    .clay-btn {
+      box-shadow:
+        0 8px 18px -4px rgba(37, 99, 235, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: all 0.18s ease;
+    }
+    .clay-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px -4px rgba(37, 99, 235, 0.42);
+    }
+    .clay-btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <main class="w-full max-w-xl">
+    <!-- Header -->
+    <div class="text-center mb-7">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+        ตรวจสอบรหัสอ้างอิงคนต่างด้าว
+      </h1>
+      <p class="text-slate-500 mt-1.5 text-sm sm:text-base">
+        กรอกเลขรหัสอ้างอิงคนต่างด้าว (เช่น RA17654854648351299) เพื่อตรวจสอบข้อมูล
+      </p>
+    </div>
+
+    <!-- Search Card -->
+    <section class="clay-card rounded-3xl p-6 sm:p-8">
+      <form id="searchForm" class="space-y-4">
+        <div>
+          <label for="refInput" class="block text-sm font-medium text-slate-700 mb-2 font-heading">
+            รหัสอ้างอิงคนต่างด้าว
+          </label>
+          <div class="relative">
+            <input
+              id="refInput"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="กรอกรหัสอ้างอิง เช่น RA17654854648351299"
+              class="clay-input w-full rounded-2xl border border-slate-200/90 px-4 py-3.5 pr-11 text-base sm:text-lg font-medium text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none uppercase"
+            />
+            <button
+              type="button"
+              id="clearBtn"
+              title="ล้างข้อความ"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="searchBtn"
+          class="clay-btn w-full rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-heading font-medium py-3.5 text-base flex items-center justify-center gap-2"
+        >
+          <span id="btnText">ค้นหาข้อมูล</span>
+          <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Result Container -->
+      <div id="resultBox" class="hidden mt-6 pt-6 border-t border-slate-100"></div>
+    </section>
+
+    <!-- Footer Meta -->
+    <footer id="metaFooter" class="text-center text-xs text-slate-400 mt-5 hidden"></footer>
+  </main>
+
+  <script>
+    const shardCache = new Map();
+
+    const searchForm = document.getElementById('searchForm');
+    const refInput = document.getElementById('refInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const resultBox = document.getElementById('resultBox');
+    const metaFooter = document.getElementById('metaFooter');
+
+    // โหลดข้อมูลสรุปจำนวนรายการ (ถ้ามีไฟล์ meta.json)
+    fetch('./data/meta.json')
+      .then(res => res.ok ? res.json() : null)
+      .then(meta => {
+        if (meta && meta.totalRecords) {
+          metaFooter.textContent = `ฐานข้อมูลทั้งหมด ${Number(meta.totalRecords).toLocaleString()} รายการ • อัปเดตล่าสุด ${meta.updatedAt || '-'}`;
+          metaFooter.classList.remove('hidden');
+        }
+      })
+      .catch(() => {});
+
+    refInput.addEventListener('input', () => {
+      clearBtn.classList.toggle('hidden', refInput.value.trim().length === 0);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      refInput.value = '';
+      clearBtn.classList.add('hidden');
+      resultBox.classList.add('hidden');
+      resultBox.innerHTML = '';
+      refInput.focus();
+    });
+
+    function setLoading(isLoading) {
+      searchBtn.disabled = isLoading;
+      btnText.textContent = isLoading ? 'กำลังค้นหา...' : 'ค้นหาข้อมูล';
+      btnSpinner.classList.toggle('hidden', !isLoading);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFound(refCode, nameTh, nameEn) {
+      resultBox.innerHTML = `
+        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 font-heading">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              เลขรหัสอ้างอิงถูกต้อง • พบข้อมูลในระบบ
+            </span>
+            <button
+              type="button"
+              id="copyBtn"
+              class="text-xs font-medium text-emerald-700 hover:text-emerald-900 bg-white/90 hover:bg-white border border-emerald-200 px-3 py-1.5 rounded-xl transition"
+            >
+              คัดลอกข้อมูล
+            </button>
+          </div>
+
+          <div class="space-y-3 bg-white/90 rounded-2xl p-4 border border-emerald-100">
+            <div>
+              <div class="text-xs text-slate-400 font-heading">รหัสอ้างอิงคนต่างด้าว</div>
+              <div class="text-lg font-semibold text-blue-700 tracking-wide mt-0.5 select-all">${escapeHtml(refCode)}</div>
+            </div>
+            <div class="border-t border-slate-100 pt-3">
+              <div class="text-xs text-slate-400 font-heading">ชื่อ-นามสกุล (ไทย)</div>
+              <div class="text-lg font-semibold text-slate-900 mt-0.5">${escapeHtml(nameTh || '-')}</div>
+            </div>
+            <div class="border-t border-slate-100 pt-3">
+              <div class="text-xs text-slate-400 font-heading">ชื่อ-นามสกุล (อังกฤษ)</div>
+              <div class="text-base font-medium text-slate-700 mt-0.5">${escapeHtml(nameEn || '-')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      resultBox.classList.remove('hidden');
+
+      const copyBtn = document.getElementById('copyBtn');
+      copyBtn.addEventListener('click', () => {
+        const text = `รหัสอ้างอิง: ${refCode}\nชื่อ-นามสกุล (ไทย): ${nameTh || '-'}\nชื่อ-นามสกุล (อังกฤษ): ${nameEn || '-'}`;
+        navigator.clipboard.writeText(text).then(() => {
+          copyBtn.textContent = 'คัดลอกแล้ว ✓';
+          setTimeout(() => { copyBtn.textContent = 'คัดลอกข้อมูล'; }, 1800);
+        });
+      });
+    }
+
+    function renderNotFound(refCode) {
+      resultBox.innerHTML = `
+        <div class="rounded-2xl bg-rose-50/80 border border-rose-200/80 p-5 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-rose-100 text-rose-600 mb-2">
+            ✕
+          </div>
+          <h2 class="text-base font-semibold text-rose-800">ไม่พบข้อมูลในระบบ</h2>
+          <p class="text-sm text-rose-600 mt-1">
+            ไม่พบรหัสอ้างอิง <span class="font-semibold">${escapeHtml(refCode)}</span> กรุณาตรวจสอบความถูกต้องของตัวเลขอีกครั้ง
+          </p>
+        </div>
+      `;
+      resultBox.classList.remove('hidden');
+    }
+
+    async function loadShard(shardKey) {
+      if (shardCache.has(shardKey)) {
+        return shardCache.get(shardKey);
+      }
+      const res = await fetch(`./data/${shardKey}.json`);
+      if (!res.ok) {
+        if (res.status === 404) {
+          shardCache.set(shardKey, {});
+          return {};
+        }
+        throw new Error('ไม่สามารถโหลดไฟล์ข้อมูลได้');
+      }
+      const data = await res.json();
+      shardCache.set(shardKey, data);
+      return data;
+    }
+
+    searchForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = refInput.value.trim().toUpperCase();
+      if (!code) {
+        refInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const alnum = code.replace(/[^A-Z0-9]/g, '');
+        const shardKey = alnum.length >= 3 ? alnum.slice(-3) : 'other';
+        const shardData = await loadShard(shardKey);
+        const record = shardData[code];
+
+        if (record) {
+          renderFound(code, record[0], record[1]);
+        } else {
+          renderNotFound(code);
+        }
+      } catch (err) {
+        resultBox.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center text-sm text-amber-800">
+            เกิดข้อผิดพลาดในการเชื่อมต่อข้อมูล กรุณาลองใหม่อีกครั้ง
+          </div>
+        `;
+        resultBox.classList.remove('hidden');
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>

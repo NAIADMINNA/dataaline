@@ -3,117 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบตรวจสอบรหัสอ้างอิงคนต่างด้าว</title>
+  <title>ระบบตรวจสอบข้อมูลการนำส่งข้อมูลแรงงานเมียนมา มติ 11 พฤศจิกายน 2568 ให้กับทางสถานทูตเมียนมา</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     body {
-      font-family: 'Sarabun', sans-serif;
-      background: linear-gradient(145deg, #f3f6fb 0%, #e9f0f9 100%);
-      min-height: 100vh;
+      font-family: 'IBM Plex Sans Thai', ui-sans-serif, system-ui, sans-serif;
+      background-color: #F2F5F3;
+      color: #0F1E1C;
     }
-    h1, h2, h3, .font-heading {
-      font-family: 'Prompt', sans-serif;
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', 'IBM Plex Sans Thai', ui-sans-serif, system-ui, sans-serif;
     }
-    .clay-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 20px 40px -15px rgba(15, 23, 42, 0.08),
-        0 4px 12px -2px rgba(15, 23, 42, 0.04),
-        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    .tabular-code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
     }
-    .clay-input {
-      background: #f8fafc;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
-      transition: all 0.2s ease;
+    .portal-canvas {
+      background-color: #F2F5F3;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(209, 250, 229, 0.48) 0px, transparent 48%),
+        radial-gradient(at 100% 100%, rgba(243, 232, 206, 0.52) 0px, transparent 52%);
     }
-    .clay-input:focus {
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    /* พื้นหลังฝั่งซ้ายสไตล์กระจกมรกต-แสงทองอบอุ่น (ไม่ต้องพึ่งไฟล์รูปภายนอก) */
+    .emerald-panel-bg {
+      background-color: #072E2A;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(240, 212, 146, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 18% 78%, rgba(20, 148, 130, 0.42) 0%, transparent 52%),
+        linear-gradient(155deg, #062522 0%, #0B413B 52%, #062724 100%);
     }
-    .clay-btn {
-      box-shadow:
-        0 8px 18px -4px rgba(37, 99, 235, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      transition: all 0.18s ease;
+    .emerald-panel-lines {
+      background-image:
+        repeating-linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 28px
+        );
     }
-    .clay-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 22px -4px rgba(37, 99, 235, 0.42);
+    @keyframes revealCard {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .clay-btn:active {
-      transform: translateY(0);
+    .animate-result-in {
+      animation: revealCard 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-result-in {
+        animation: none;
+      }
     }
   </style>
 </head>
-<body class="text-slate-800 flex flex-col items-center justify-center p-4 sm:p-6">
+<body class="portal-canvas min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-10 antialiased selection:bg-[#0E5A52]/15 selection:text-[#0E5A52]">
 
-  <main class="w-full max-w-xl">
-    <!-- Header -->
-    <div class="text-center mb-7">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/25 mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+  <!-- Unified Split-Pane Verification Portal -->
+  <main class="w-full max-w-6xl rounded-3xl overflow-hidden bg-white border border-[#DCE5E1] shadow-[0_28px_70px_-28px_rgba(11,59,56,0.2)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+    <!-- Left Visual Identity Panel -->
+    <aside class="lg:col-span-5 relative min-h-[290px] lg:min-h-[620px] flex flex-col justify-between p-7 sm:p-10 text-white overflow-hidden emerald-panel-bg">
+      <div aria-hidden="true" class="absolute inset-0 emerald-panel-lines pointer-events-none"></div>
+
+      <!-- Top Official Identity -->
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 text-[#E8CA89]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+          </svg>
+          <span class="font-heading text-xs font-semibold tracking-wider">
+            บริการตรวจสอบสถานะออนไลน์
+          </span>
+        </div>
+
+        <div class="mt-6">
+          <p class="font-heading text-sm sm:text-[15px] font-medium text-emerald-100/85 tracking-wide">
+            ระบบตรวจสอบข้อมูล
+          </p>
+          <h1 class="font-heading mt-1.5 space-y-1.5">
+            <span class="block text-2xl sm:text-[28px] lg:text-[30px] font-semibold text-white leading-[1.28] tracking-tight">
+              การนำส่งข้อมูลแรงงานเมียนมา
+            </span>
+            <span class="block text-xl sm:text-2xl font-semibold text-[#F0D492] leading-[1.3] tracking-tight">
+              มติ 11 พฤศจิกายน 2568
+            </span>
+            <span class="block text-lg sm:text-xl font-medium text-emerald-50/95 leading-[1.35]">
+              ให้กับทางสถานทูตเมียนมา
+            </span>
+          </h1>
+        </div>
+
+        <div class="mt-5 pt-5 border-t border-white/15">
+          <p class="text-[13px] sm:text-sm text-emerald-100/80 leading-relaxed max-w-sm">
+            กรอกเลขอ้างอิงคนต่างด้าวเพื่อตรวจสอบสถานะการนำส่งข้อมูลและยืนยันรายชื่อได้ทันที
+          </p>
+        </div>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
-        ตรวจสอบรหัสอ้างอิงคนต่างด้าว
-      </h1>
-      <p class="text-slate-500 mt-1.5 text-sm sm:text-base">
-        กรอกเลขรหัสอ้างอิงคนต่างด้าว (เช่น RA17654854648351299) เพื่อตรวจสอบข้อมูล
-      </p>
-    </div>
 
-    <!-- Search Card -->
-    <section class="clay-card rounded-3xl p-6 sm:p-8">
-      <form id="searchForm" class="space-y-4">
+      <!-- Bottom Live Database Summary (meta.json) -->
+      <div id="metaFooter" class="relative z-10 mt-10 pt-5 border-t border-white/15">
+        <p class="text-xs text-emerald-100/75">
+          มติคณะรัฐมนตรี 11 พฤศจิกายน 2568
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Interactive Verification Workspace -->
+    <section aria-label="แบบฟอร์มตรวจสอบเลขอ้างอิง" class="lg:col-span-7 bg-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+      <div>
+        <!-- Workspace Heading -->
         <div>
-          <label for="refInput" class="block text-sm font-medium text-slate-700 mb-2 font-heading">
-            รหัสอ้างอิงคนต่างด้าว
-          </label>
-          <div class="relative">
-            <input
-              id="refInput"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="กรอกรหัสอ้างอิง เช่น RA17654854648351299"
-              class="clay-input w-full rounded-2xl border border-slate-200/90 px-4 py-3.5 pr-11 text-base sm:text-lg font-medium text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none uppercase"
-            />
+          <h2 class="font-heading text-xl sm:text-2xl font-semibold text-[#0F1E1C] tracking-tight">
+            ค้นหาและตรวจสอบสถานะ
+          </h2>
+          <p class="text-sm text-[#576864] mt-1.5 leading-relaxed">
+            กรอกเลขอ้างอิงคนต่างด้าวเพื่อตรวจสอบการนำส่งข้อมูลให้กับทางสถานทูตเมียนมา
+          </p>
+        </div>
+
+        <!-- Search Form -->
+        <form id="searchForm" class="mt-7 space-y-4">
+          <div>
+            <label for="refInput" class="block font-heading text-sm font-medium text-[#1F3330] mb-2">
+              เลขอ้างอิงคนต่างด้าว
+            </label>
+            <div class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#7A8D88]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.85-5.15a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+              </svg>
+              <input
+                id="refInput"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="กรอกเลขอ้างอิง เช่น RA17654854648351299"
+                class="tabular-code w-full min-h-[56px] rounded-xl border border-[#CED9D5] bg-[#F7FAF9] pl-12 pr-12 py-3.5 text-base sm:text-lg font-medium text-[#0F1E1C] placeholder:font-sans placeholder:font-normal placeholder:text-[#8E9F9A] uppercase tracking-wider transition-all duration-150 focus:bg-white focus:border-[#0E5A52] focus:outline-none focus:ring-4 focus:ring-[#0E5A52]/10"
+              />
+              <button
+                type="button"
+                id="clearBtn"
+                aria-label="ล้างข้อความ"
+                title="ล้างข้อความ"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg text-[#6C7F7A] hover:text-[#0F1E1C] hover:bg-[#E7EFEC] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E5A52]"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="flex flex-col sm:flex-row items-stretch gap-3 pt-1">
+            <button
+              type="submit"
+              id="searchBtn"
+              class="flex-1 min-h-[52px] rounded-xl bg-[#0E5A52] hover:bg-[#0A4640] active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed text-white font-heading font-medium text-[15px] px-6 py-3 flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_10px_24px_-8px_rgba(14,90,82,0.45)] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E5A52]"
+            >
+              <svg id="btnIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.85-5.15a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+              </svg>
+              <svg id="btnSpinner" class="hidden animate-spin w-4 h-4 text-white shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"></path>
+              </svg>
+              <span id="btnText">ค้นหาข้อมูล</span>
+            </button>
+
             <button
               type="button"
-              id="clearBtn"
-              title="ล้างข้อความ"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center transition"
+              id="clearResultBtn"
+              class="hidden min-h-[52px] sm:min-w-[164px] rounded-xl border border-[#C8D5D0] bg-[#F3F7F5] hover:bg-[#E6EFEA] active:scale-[0.99] text-[#1D3531] font-heading font-medium text-sm px-5 py-3 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E5A52]"
             >
-              ✕
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
+              </svg>
+              <span>CLEAR ข้อมูล</span>
             </button>
+          </div>
+        </form>
+
+        <!-- Idle Ready Guide -->
+        <div id="idleGuide" class="mt-8 rounded-2xl bg-[#F6F9F8] border border-[#E3ECE8] p-6">
+          <h3 class="font-heading text-xs font-semibold text-[#0E5A52] tracking-wide">
+            แนวทางการแสดงผลการตรวจสอบ
+          </h3>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-0 sm:divide-x sm:divide-[#E1EAE6]">
+            <div class="space-y-1.5 sm:pr-6">
+              <div class="font-heading text-sm font-semibold text-[#0F1E1C]">
+                01. กรณีพบข้อมูลในระบบ
+              </div>
+              <p class="text-[13px] text-[#576864] leading-relaxed">
+                แสดงสถานะยืนยันการนำส่งข้อมูลให้กับทางสถานทูตเมียนมา พร้อมชื่อ-นามสกุลทั้งภาษาไทยและภาษาอังกฤษ
+              </p>
+            </div>
+            <div class="space-y-1.5 sm:pl-6">
+              <div class="font-heading text-sm font-semibold text-[#0F1E1C]">
+                02. กรณีไม่พบข้อมูล
+              </div>
+              <p class="text-[13px] text-[#576864] leading-relaxed">
+                แจ้งให้ดำเนินการตรวจสอบข้อมูลเลขอ้างอิงให้ถูกต้อง และสามารถกดปุ่ม CLEAR ข้อมูลเพื่อค้นหาใหม่ได้ทันที
+              </p>
+            </div>
           </div>
         </div>
 
-        <button
-          type="submit"
-          id="searchBtn"
-          class="clay-btn w-full rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-heading font-medium py-3.5 text-base flex items-center justify-center gap-2"
-        >
-          <span id="btnText">ค้นหาข้อมูล</span>
-          <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-          </svg>
-        </button>
-      </form>
+        <!-- Result Container -->
+        <div id="resultBox" aria-live="polite" class="hidden mt-8"></div>
+      </div>
 
-      <!-- Result Container -->
-      <div id="resultBox" class="hidden mt-6 pt-6 border-t border-slate-100"></div>
+      <!-- Quiet Workspace Footer -->
+      <div class="mt-8 pt-5 border-t border-[#EBF0EE] flex flex-wrap items-center justify-between gap-2 text-xs text-[#7A8D88]">
+        <span>รองรับการกรอกตัวอักษรพิมพ์เล็กและพิมพ์ใหญ่โดยอัตโนมัติ</span>
+        <span class="tabular-nums">มติ 11 พฤศจิกายน 2568</span>
+      </div>
     </section>
-
-    <!-- Footer Meta -->
-    <footer id="metaFooter" class="text-center text-xs text-slate-400 mt-5 hidden"></footer>
   </main>
 
   <script>
@@ -122,19 +238,37 @@
     const searchForm = document.getElementById('searchForm');
     const refInput = document.getElementById('refInput');
     const clearBtn = document.getElementById('clearBtn');
+    const clearResultBtn = document.getElementById('clearResultBtn');
     const searchBtn = document.getElementById('searchBtn');
     const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
     const btnSpinner = document.getElementById('btnSpinner');
+    const idleGuide = document.getElementById('idleGuide');
     const resultBox = document.getElementById('resultBox');
     const metaFooter = document.getElementById('metaFooter');
 
-    // โหลดข้อมูลสรุปจำนวนรายการ (ถ้ามีไฟล์ meta.json)
+    // โหลดข้อมูลสรุปจำนวนรายการ (ถ้ามีไฟล์ ./data/meta.json)
     fetch('./data/meta.json')
       .then(res => res.ok ? res.json() : null)
       .then(meta => {
         if (meta && meta.totalRecords) {
-          metaFooter.textContent = `ฐานข้อมูลทั้งหมด ${Number(meta.totalRecords).toLocaleString()} รายการ • อัปเดตล่าสุด ${meta.updatedAt || '-'}`;
-          metaFooter.classList.remove('hidden');
+          metaFooter.innerHTML = `
+            <dl class="grid grid-cols-2 gap-6">
+              <div>
+                <dt class="font-heading text-xs font-medium text-emerald-100/70">ฐานข้อมูลทั้งหมด</dt>
+                <dd class="font-heading text-xl sm:text-2xl font-semibold text-white tabular-nums mt-1">
+                  ${Number(meta.totalRecords).toLocaleString()}
+                  <span class="text-sm font-normal text-emerald-100/80">รายการ</span>
+                </dd>
+              </div>
+              <div>
+                <dt class="font-heading text-xs font-medium text-emerald-100/70">อัปเดตล่าสุด</dt>
+                <dd class="font-heading text-lg sm:text-xl font-medium text-[#F0D492] tabular-nums mt-1">
+                  ${escapeHtml(meta.updatedAt || '-')}
+                </dd>
+              </div>
+            </dl>
+          `;
         }
       })
       .catch(() => {});
@@ -143,17 +277,23 @@
       clearBtn.classList.toggle('hidden', refInput.value.trim().length === 0);
     });
 
-    clearBtn.addEventListener('click', () => {
+    function clearAllData() {
       refInput.value = '';
       clearBtn.classList.add('hidden');
+      clearResultBtn.classList.add('hidden');
       resultBox.classList.add('hidden');
       resultBox.innerHTML = '';
+      idleGuide.classList.remove('hidden');
       refInput.focus();
-    });
+    }
+
+    clearBtn.addEventListener('click', clearAllData);
+    clearResultBtn.addEventListener('click', clearAllData);
 
     function setLoading(isLoading) {
       searchBtn.disabled = isLoading;
-      btnText.textContent = isLoading ? 'กำลังค้นหา...' : 'ค้นหาข้อมูล';
+      btnText.textContent = isLoading ? 'กำลังค้นหาข้อมูล...' : 'ค้นหาข้อมูล';
+      btnIcon.classList.toggle('hidden', isLoading);
       btnSpinner.classList.toggle('hidden', !isLoading);
     }
 
@@ -166,36 +306,58 @@
     }
 
     function renderFound(refCode, nameTh, nameEn) {
+      idleGuide.classList.add('hidden');
+      clearResultBtn.classList.remove('hidden');
       resultBox.innerHTML = `
-        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 font-heading">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              เลขรหัสอ้างอิงถูกต้อง • พบข้อมูลในระบบ
-            </span>
-            <button
-              type="button"
-              id="copyBtn"
-              class="text-xs font-medium text-emerald-700 hover:text-emerald-900 bg-white/90 hover:bg-white border border-emerald-200 px-3 py-1.5 rounded-xl transition"
-            >
-              คัดลอกข้อมูล
-            </button>
+        <div class="animate-result-in space-y-5">
+          <div class="rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] p-5 flex items-start gap-4">
+            <div aria-hidden="true" class="w-10 h-10 rounded-xl bg-[#059669] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-heading text-xs font-semibold text-[#047857]">
+                พบข้อมูลในระบบ · ยืนยันการนำส่งแล้ว
+              </p>
+              <p class="font-heading text-[15px] sm:text-base font-semibold text-[#064E3B] leading-relaxed mt-1">
+                มีการนำส่งข้อมูลแรงงานรายดังกล่าวให้กับทางสถานทูตเมียนมาเรียบร้อยแล้ว
+              </p>
+            </div>
           </div>
 
-          <div class="space-y-3 bg-white/90 rounded-2xl p-4 border border-emerald-100">
-            <div>
-              <div class="text-xs text-slate-400 font-heading">รหัสอ้างอิงคนต่างด้าว</div>
-              <div class="text-lg font-semibold text-blue-700 tracking-wide mt-0.5 select-all">${escapeHtml(refCode)}</div>
+          <dl class="border-t border-b border-[#E3ECE8] divide-y divide-[#E3ECE8]">
+            <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <dt class="font-heading text-xs font-medium text-[#6C7F7A]">เลขอ้างอิงคนต่างด้าว</dt>
+                <dd class="tabular-code text-lg sm:text-xl font-semibold text-[#0E5A52] tracking-wider mt-0.5 select-all break-all">
+                  ${escapeHtml(refCode)}
+                </dd>
+              </div>
+              <button
+                type="button"
+                id="copyBtn"
+                class="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CED9D5] bg-white hover:bg-[#F4F8F6] text-xs font-heading font-medium text-[#1F3330] whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E5A52]"
+              >
+                คัดลอกข้อมูล
+              </button>
             </div>
-            <div class="border-t border-slate-100 pt-3">
-              <div class="text-xs text-slate-400 font-heading">ชื่อ-นามสกุล (ไทย)</div>
-              <div class="text-lg font-semibold text-slate-900 mt-0.5">${escapeHtml(nameTh || '-')}</div>
+
+            <div class="py-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <dt class="font-heading text-xs font-medium text-[#6C7F7A]">ชื่อ-นามสกุล (ภาษาไทย)</dt>
+                <dd class="font-heading text-xl font-semibold text-[#0F1E1C] mt-1 leading-snug">
+                  ${escapeHtml(nameTh || '-')}
+                </dd>
+              </div>
+              <div>
+                <dt class="font-heading text-xs font-medium text-[#6C7F7A]">ชื่อ-นามสกุล (ภาษาอังกฤษ)</dt>
+                <dd class="font-heading text-base sm:text-lg font-medium text-[#475569] tracking-wide mt-1 leading-snug">
+                  ${escapeHtml(nameEn || '-')}
+                </dd>
+              </div>
             </div>
-            <div class="border-t border-slate-100 pt-3">
-              <div class="text-xs text-slate-400 font-heading">ชื่อ-นามสกุล (อังกฤษ)</div>
-              <div class="text-base font-medium text-slate-700 mt-0.5">${escapeHtml(nameEn || '-')}</div>
-            </div>
-          </div>
+          </dl>
         </div>
       `;
       resultBox.classList.remove('hidden');
@@ -211,15 +373,29 @@
     }
 
     function renderNotFound(refCode) {
+      idleGuide.classList.add('hidden');
+      clearResultBtn.classList.remove('hidden');
       resultBox.innerHTML = `
-        <div class="rounded-2xl bg-rose-50/80 border border-rose-200/80 p-5 text-center">
-          <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-rose-100 text-rose-600 mb-2">
-            ✕
+        <div class="animate-result-in rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] p-6">
+          <div class="flex items-start gap-4">
+            <div aria-hidden="true" class="w-10 h-10 rounded-xl bg-[#E11D48] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <p class="font-heading text-xs font-semibold text-[#BE123C]">
+                ผลการตรวจสอบ · ไม่พบข้อมูลในระบบ
+              </p>
+              <h3 class="font-heading text-base font-semibold text-[#881337] leading-snug">
+                ให้ดำเนินการตรวจสอบข้อมูลเลขอ้างอิงให้ถูกต้อง
+              </h3>
+              <p class="text-sm text-[#9F1239] leading-relaxed">
+                ไม่พบข้อมูลสำหรับเลขอ้างอิง
+                <span class="tabular-code font-semibold text-[#881337] select-all">${escapeHtml(refCode)}</span>
+              </p>
+            </div>
           </div>
-          <h2 class="text-base font-semibold text-rose-800">ไม่พบข้อมูลในระบบ</h2>
-          <p class="text-sm text-rose-600 mt-1">
-            ไม่พบรหัสอ้างอิง <span class="font-semibold">${escapeHtml(refCode)}</span> กรุณาตรวจสอบความถูกต้องของตัวเลขอีกครั้ง
-          </p>
         </div>
       `;
       resultBox.classList.remove('hidden');
@@ -263,9 +439,16 @@
           renderNotFound(code);
         }
       } catch (err) {
+        idleGuide.classList.add('hidden');
+        clearResultBtn.classList.remove('hidden');
         resultBox.innerHTML = `
-          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center text-sm text-amber-800">
-            เกิดข้อผิดพลาดในการเชื่อมต่อข้อมูล กรุณาลองใหม่อีกครั้ง
+          <div class="animate-result-in rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-5 flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            </svg>
+            <p class="text-sm font-medium text-[#92400E] leading-relaxed">
+              เกิดข้อผิดพลาดในการเชื่อมต่อข้อมูล กรุณาลองใหม่อีกครั้ง
+            </p>
           </div>
         `;
         resultBox.classList.remove('hidden');
